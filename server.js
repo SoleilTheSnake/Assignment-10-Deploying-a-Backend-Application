@@ -228,7 +228,15 @@ app.get('/api/tasks/:id', requireAuth, async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch task' });
     }
 });
-
+// Get /api/health - Health check endpoint
+app.get('/api/health', (req, res) => {
+    res.json({
+        status: 'Up',
+        message: 'API is running smoothly',
+        environment: process.env.NODE_ENV,
+        timestamp: new Date().toISOString()
+    });
+});
 // POST /api/tasks - Create new task
 app.post('/api/tasks', requireAuth, async (req, res) => {
     try {
